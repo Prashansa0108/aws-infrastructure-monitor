@@ -1,0 +1,32 @@
+# AWS Infrastructure Monitor — Configuration
+# -------------------------------------------------
+
+aws:
+  region: "ap-south-1"           # Change to your primary region
+  profile: ""                    # Optional: AWS CLI named profile. Leave blank to use default credentials / IAM role
+
+# S3 buckets to audit (leave empty [] to scan all buckets in the account)
+watched_buckets:
+  - my-payments-data-bucket
+  - my-audit-logs-bucket
+
+# Tags that must be present on EC2 instances
+required_tags:
+  - Name
+  - Environment
+  - Owner
+
+thresholds:
+  ec2_max_age_days: 180           # Flag EC2 instances older than this
+  rds_min_backup_retention_days: 7
+  eks_min_k8s_version: "1.27"    # Flag clusters running below this version
+
+slack:
+  webhook_url: "https://hooks.slack.com/services/YOUR/WEBHOOK/URL"
+
+email:
+  smtp_host: "smtp.gmail.com"
+  smtp_port: 465
+  sender: "devops@yourdomain.com"
+  password: "your_app_password"
+  recipient: "team@yourdomain.com"
